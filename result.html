@@ -783,6 +783,9 @@
                                     oninput="filterExamOptions()" onclick="event.stopPropagation()">
                                 <div class="custom-select-option placeholder selected" data-value=""
                                     onclick="selectExamOption(this)">Select Exam</div>
+                                <div class="custom-select-option" data-value="btech-sem5-winter-2026"
+                                    onclick="selectExamOption(this)">BTech Regular Semester - 5 FOE - Winter 2026-27
+                                </div>
                                 <div class="custom-select-option" data-value="btech-sem4-summer-2026"
                                     onclick="selectExamOption(this)">BTech Regular Semester - 4 FOE - Summer 2025-26
                                 </div>
@@ -932,6 +935,27 @@
 
         // Mock result data for each semester
         const semesterData = {
+            "btech-sem5-winter-2026": {
+                title: "SEMESTER - 5",
+                seatNo: "820150212", // Replace with your Semester 5 Seat No.
+                name: "VAGHELA DHYEY AMITKUMAR",
+                currentBacklog: 0,
+                totalBacklog: 0,
+                spi: "8.00", // Replace with your Semester 5 SPI
+                cpi: "8.19", // Replace with your Semester 5 CPI
+                resultClass: "First Class",
+                passed: true,
+                pdfUrl: "", // Optional: add Semester 5 marksheet PDF filename here
+                subjects: [
+                    { course: "C2510A3", subject: "PBL: Python Framework", credit: "1.00", intGrade: "-", extGrade: "-", prGrade: "B", overall: "B" },
+                    { course: "C2510C4", subject: "Software Engineering and Agile Methodology", credit: "4.00", intGrade: "B", extGrade: "B", prGrade: "A", overall: "B" },
+                    { course: "C2511A1", subject: "PBL: JavaScript Framework", credit: "1.00", intGrade: "-", extGrade: "-", prGrade: "B", overall: "B" },
+                    { course: "C2511C2", subject: "Theory of Computation", credit: "4.00", intGrade: "C", extGrade: "C", prGrade: "B", overall: "C" },
+                    { course: "C2520C3", subject: "Soft Computing Methods", credit: "4.00", intGrade: "B", extGrade: "C", prGrade: "A", overall: "B" },
+                    { course: "C2520D3", subject: "Digital Image Processing", credit: "4.00", intGrade: "B", extGrade: "B", prGrade: "A", overall: "B" },
+                    { course: "C2521C1", subject: "Machine Learning", credit: "4.00", intGrade: "A", extGrade: "B", prGrade: "A", overall: "A" }
+                ]
+            },
             "btech-sem4-summer-2026": {
                 title: "SEMESTER - 4",
                 seatNo: "810140118",
@@ -1042,9 +1066,14 @@
 
             // Update download button pdf URL
             const downloadBtn = document.querySelector(".btn-download-marksheet");
-            if (downloadBtn && data.pdfUrl) {
-                downloadBtn.setAttribute("href", data.pdfUrl);
-                downloadBtn.setAttribute("download", data.pdfUrl);
+            if (downloadBtn) {
+                if (data.pdfUrl) {
+                    downloadBtn.setAttribute("href", data.pdfUrl);
+                    downloadBtn.setAttribute("download", data.pdfUrl);
+                } else {
+                    downloadBtn.setAttribute("href", "javascript:void(0)");
+                    downloadBtn.removeAttribute("download");
+                }
             }
         }
 
